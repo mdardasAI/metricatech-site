@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metrica Tech – Learning Technology & App Development</title>
+<meta name="description" content="Metrica Tech develops innovative educational applications that transform how students learn and teachers teach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0D1B2A; --slate: #1B2D40; --teal: #0C7A6B; --teal-light: #13A896;
+    --gold: #D4A843; --cream: #F9F6F0; --white: #FFFFFF;
+    --text-muted: #6B7A8D; --border: rgba(13,27,42,0.1);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--navy); line-height: 1.6; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 64px; border-bottom: 2px solid var(--teal); }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal-light); }
+
+  .hero { background: var(--navy); color: var(--white); padding: 100px 5% 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 400px; height: 400px; border-radius: 50%; border: 60px solid rgba(12,122,107,0.15); }
+  .hero::after { content: ''; position: absolute; bottom: -60px; left: 10%; width: 220px; height: 220px; border-radius: 50%; border: 40px solid rgba(212,168,67,0.1); }
+  .hero-inner { max-width: 760px; position: relative; z-index: 1; }
+  .hero-tag { display: inline-block; background: rgba(12,122,107,0.3); color: var(--teal-light); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; margin-bottom: 1.5rem; }
+  h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.15; margin-bottom: 1.25rem; font-weight: 400; }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub { font-size: 1.125rem; color: rgba(255,255,255,0.7); max-width: 560px; margin-bottom: 2.5rem; line-height: 1.7; }
+  .btn { display: inline-block; background: var(--teal); color: var(--white); padding: 14px 32px; border-radius: 3px; text-decoration: none; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.03em; transition: background 0.2s, transform 0.15s; }
+  .btn:hover { background: var(--teal-light); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; border: 1.5px solid rgba(255,255,255,0.3); margin-left: 1rem; }
+  .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  section { padding: 80px 5%; }
+  .section-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.75rem; }
+  h2 { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 400; line-height: 1.2; margin-bottom: 1.25rem; color: var(--navy); }
+  .section-intro { font-size: 1.05rem; color: var(--text-muted); max-width: 580px; line-height: 1.75; margin-bottom: 3rem; }
+
+  .about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; max-width: 1100px; }
+  .about-text p { font-size: 1rem; color: #3A4A5C; line-height: 1.8; margin-bottom: 1.2rem; }
+  .stat-row { display: flex; gap: 2.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .stat-item .num { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--teal); line-height: 1; }
+  .stat-item .lbl { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+  .about-right { display: flex; flex-direction: column; gap: 1.25rem; }
+  .fact-card { background: var(--cream); border-left: 3px solid var(--teal); padding: 1.25rem 1.5rem; border-radius: 0 4px 4px 0; }
+  .fact-card h4 { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--navy); }
+  .fact-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+  .products { background: var(--cream); }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1100px; }
+  .product-card { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 2rem; transition: transform 0.2s, box-shadow 0.2s; }
+  .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(13,27,42,0.08); }
+  .product-icon { width: 48px; height: 48px; background: rgba(12,122,107,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; font-size: 1.4rem; }
+  .product-card h3 { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.6rem; color: var(--navy); }
+  .product-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; }
+  .product-badge { display: inline-block; background: rgba(12,122,107,0.1); color: var(--teal); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 2px; margin-top: 1rem; }
+
+  .mission { background: var(--slate); color: var(--white); text-align: center; }
+  .mission h2 { color: var(--white); max-width: 700px; margin: 0 auto 1.5rem; }
+  .mission p { color: rgba(255,255,255,0.65); max-width: 600px; margin: 0 auto; font-size: 1.05rem; line-height: 1.8; }
+  .pillars { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem; }
+  .pillar { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 1.5rem 2rem; text-align: center; min-width: 160px; }
+  .pillar-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+  .pillar h4 { font-weight: 600; font-size: 0.9rem; color: var(--white); margin-bottom: 0.3rem; }
+  .pillar p { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+  .contact { background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 900px; align-items: start; }
+  .contact-info p { font-size: 1rem; color: #3A4A5C; line-height: 1.8; margin-bottom: 2rem; }
+  .contact-detail { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 1.25rem; }
+  .contact-detail-icon { width: 36px; height: 36px; background: rgba(12,122,107,0.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-detail-text strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 2px; }
+  .contact-detail-text span { font-size: 0.9rem; color: var(--navy); }
+  .contact-note { background: var(--cream); border: 1px solid var(--border); border-radius: 6px; padding: 2rem; }
+  .contact-note h4 { font-weight: 600; margin-bottom: 1rem; font-size: 1rem; }
+  .contact-note p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 0.75rem; }
+
+  footer { background: var(--navy); color: rgba(255,255,255,0.5); text-align: center; padding: 2rem 5%; font-size: 0.8rem; }
+  footer strong { color: var(--white); }
+  footer a { color: var(--teal-light); text-decoration: none; }
+
+  @media (max-width: 700px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .stat-row { gap: 1.5rem; }
+    .pillars { flex-direction: column; align-items: center; }
+    .btn-ghost { margin-left: 0; margin-top: 0.75rem; display: block; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Metrica<span>Tech</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Technology in Education</div>
+    <h1>Building apps that make <em>learning</em> extraordinary</h1>
+    <p class="hero-sub">Metrica Tech is a technology company dedicated to developing innovative iOS and cross-platform applications that empower students, teachers, and institutions worldwide.</p>
+    <a href="#products" class="btn">Our Products</a>
+    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">Who We Are</div>
+      <h2>An edtech company built for impact</h2>
+      <p>Metrica Tech is a technology company specializing in the research, design, and development of educational software and mobile applications. We work at the intersection of pedagogy and modern software engineering.</p>
+      <p>Our team combines expertise in curriculum design, user experience, and mobile development to create tools that genuinely improve educational outcomes — from K-12 classrooms to professional training programs.</p>
+      <p>We develop primarily for Apple platforms (iOS, iPadOS, macOS), building native apps that meet the highest standards of performance, privacy, and accessibility.</p>
+      <div class="stat-row">
+        <div class="stat-item"><div class="num">iOS</div><div class="lbl">Primary Platform</div></div>
+        <div class="stat-item"><div class="num">K–12</div><div class="lbl">Core Market</div></div>
+        <div class="stat-item"><div class="num">2024</div><div class="lbl">Founded</div></div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="fact-card">
+        <h4>Registered Technology Company</h4>
+        <p>Metrica Tech is an officially registered technology company with a dedicated focus on educational software products and mobile applications.</p>
+      </div>
+      <div class="fact-card">
+        <h4>Apple Platform Focus</h4>
+        <p>We design and ship native iOS and iPadOS applications, adhering to Apple's Human Interface Guidelines and App Store standards.</p>
+      </div>
+      <div class="fact-card">
+        <h4>Privacy-First Development</h4>
+        <p>All our apps are built with COPPA and FERPA compliance in mind, protecting student data as a core engineering principle.</p>
+      </div>
+      <div class="fact-card">
+        <h4>Institutional Partnerships</h4>
+        <p>We collaborate with schools and educational institutions to pilot, validate, and iterate on our application suite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="section-label">What We Build</div>
+  <h2>Our application portfolio</h2>
+  <p class="section-intro">We develop purposeful educational apps across core subject areas, designed for Apple devices in classrooms and at home.</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-icon">📐</div>
+      <h3>MathPath</h3>
+      <p>An adaptive mathematics learning app for grades 3–8. Uses spaced repetition and interactive visual models to strengthen conceptual understanding.</p>
+      <span class="product-badge">In Development</span>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">📖</div>
+      <h3>ReadRise</h3>
+      <p>A literacy and reading comprehension platform for early learners. Combines AI-driven leveling with teacher dashboards and progress reporting.</p>
+      <span class="product-badge">In Development</span>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🔬</div>
+      <h3>ScienceLab AR</h3>
+      <p>Augmented reality science simulations for middle and high school. Students conduct experiments using iPad cameras and spatial computing.</p>
+      <span class="product-badge">Planned</span>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🗓️</div>
+      <h3>TeacherDesk</h3>
+      <p>A classroom management and lesson planning tool for educators. Keeps teachers organized across subjects, periods, and school systems.</p>
+      <span class="product-badge">Planned</span>
+    </div>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="section-label" style="color: var(--teal-light);">Our Purpose</div>
+  <h2>Education technology that actually works in the classroom</h2>
+  <p>We believe great educational software must be grounded in learning science, built with teachers (not around them), and joyful enough for students to actually want to use it.</p>
+  <div class="pillars">
+    <div class="pillar"><div class="pillar-icon">🎓</div><h4>Evidence-Based</h4><p>Rooted in research</p></div>
+    <div class="pillar"><div class="pillar-icon">♿</div><h4>Accessible</h4><p>Every learner included</p></div>
+    <div class="pillar"><div class="pillar-icon">🔒</div><h4>Private & Safe</h4><p>Student data protected</p></div>
+    <div class="pillar"><div class="pillar-icon">🍎</div><h4>Apple Native</h4><p>Optimized for iOS & iPadOS</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-label">Contact Us</div>
+      <h2>Get in touch</h2>
+      <p>We welcome inquiries from schools, districts, educational publishers, and potential development partners.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-text">
+          <strong>Email</strong>
+          <span>support@metricatech.net</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🌐</div>
+        <div class="contact-detail-text">
+          <strong>Website</strong>
+          <span>metricatech.net</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📱</div>
+        <div class="contact-detail-text">
+          <strong>Platform</strong>
+          <span>iOS & iPadOS App Development</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-note">
+      <h4>Partnership & Inquiries</h4>
+      <p>Whether you're a school administrator looking to pilot one of our apps, an investor, or an educator interested in collaborating — we'd love to hear from you.</p>
+      <p>Reach us at <strong>support@metricatech.net</strong> and we'll respond within 1–2 business days.</p>
+      <p style="margin-top:1.5rem;">
+        <a href="mailto:support@metricatech.net" class="btn" style="font-size:0.85rem; padding: 12px 24px;">Email Us</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Metrica Tech</strong> &nbsp;·&nbsp; Educational App Development &nbsp;·&nbsp; <a href="mailto:support@metricatech.net">support@metricatech.net</a> &nbsp;·&nbsp; metricatech.net</p>
+  <p style="margin-top: 0.5rem;">© 2024 Metrica Tech. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
